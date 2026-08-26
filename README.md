@@ -2,6 +2,8 @@
 
 A set of fragments for Quarto reveal.js presentations that move the *viewpoint* instead of the content. Elements stay exactly where they are on the slide; the camera zooms and pans between them as you step through fragments.
 
+**[See the live demo](https://emilhvitfeldt.github.io/quarto-revealjs-zoom/)**, which walks through every feature with the source shown on each slide.
+
 ## Installing
 
 ```bash
