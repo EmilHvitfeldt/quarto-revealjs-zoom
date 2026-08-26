@@ -6,6 +6,8 @@ format:
     height: 720
 filters:
   - zoom-vp
+zoom-vp:
+  speed: 1.7
 pagetitle: "Zoom Viewpoint - Quarto RevealJS extension"
 echo: true
 code-line-numbers: false
@@ -90,6 +92,47 @@ Every previous slide already used it: an empty reset span returns to the exact o
 ```
 
 Stepping backward also re-zooms to the previous target, so the whole tour works in both directions.
+
+## The camera arcs, it does not drag {.smaller}
+
+Moving between two far-apart targets at high zoom, the camera pulls *out*, travels, and drops back *in*, instead of dragging a narrow strip of the slide past you.
+
+That path is the geodesic from van Wijk & Nuij (2003), which keeps the perceived speed of the image constant for the whole move.
+
+::: corners
+[top left]{#corner-tl .bg-highlight}
+
+[bottom right]{#corner-br .bg-highlight}
+:::
+
+[]{.zoom-vp zoom-to="#corner-tl"}
+[]{.zoom-vp zoom-to="#corner-br"}
+[]{.zoom-vp zoom-to="#corner-tl"}
+[]{.zoom-vp .zoom-reset}
+
+## Tuning the animation {.smaller}
+
+``` yaml
+zoom-vp:
+  rho: 1.42       # zoom/pan trade-off: higher pulls further out before panning
+  speed: 1.7      # screen widths of optical flow per second
+  duration: 0.8   # seconds; a fixed duration, overriding speed
+```
+
+With `speed`, distant targets take proportionally longer than nearby ones, which is what keeps the motion feeling even. Set `duration` instead if you want every step to take the same time.
+
+Any step can override the deck:
+
+``` markdown
+[]{.zoom-vp zoom-rect="0, 0, 400, 220" zoom-duration="2"}
+[]{.zoom-vp zoom-rect="880, 500, 400, 220" zoom-rho="3"}
+```
+
+The first step below crawls in over two seconds; the second crosses the slide with a high `rho`, so the camera swings far out before coming back down.
+
+[]{.zoom-vp zoom-rect="0, 0, 400, 220" zoom-duration="2"}
+[]{.zoom-vp zoom-rect="880, 500, 400, 220" zoom-rho="3"}
+[]{.zoom-vp .zoom-reset}
 
 ## Everything together
 
