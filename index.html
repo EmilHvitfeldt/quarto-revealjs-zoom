@@ -7,7 +7,7 @@
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="index_files/libs/quarto-contrib/revealjs-zoom-vp-0.1.0/zoom-vp.js"></script><meta charset="utf-8">
+<script src="index_files/libs/quarto-contrib/revealjs-zoom-vp-0.2.0/zoom-vp.js"></script><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.18">
 
   <title>Zoom Viewpoint - Quarto RevealJS extension</title>
@@ -101,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-31a4a24192f30a2e3f6f69936d368537.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-cd4ec249084889475c00adab4fb969dc.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -193,6 +193,7 @@
       margin-right: 0; 
     }
   </style>
+  <script>window.zoomVp = {speed: 1.7};</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -248,6 +249,29 @@
 <p>Every previous slide already used it: an empty reset span returns to the exact original view.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a>[]{.zoom-vp .zoom-reset}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Stepping backward also re-zooms to the previous target, so the whole tour works in both directions.</p>
+</section>
+<section id="the-camera-arcs-it-does-not-drag" class="slide level2 smaller">
+<h2>The camera arcs, it does not drag</h2>
+<p>Moving between two far-apart targets at high zoom, the camera pulls <em>out</em>, travels, and drops back <em>in</em>, instead of dragging a narrow strip of the slide past you.</p>
+<p>That path is the geodesic from van Wijk &amp; Nuij (2003), which keeps the perceived speed of the image constant for the whole move.</p>
+<div class="corners">
+<p><span id="corner-tl" class="bg-highlight">top left</span></p>
+<p><span id="corner-br" class="bg-highlight">bottom right</span></p>
+</div>
+<p><span class="zoom-vp" data-zoom-to="#corner-tl"></span> <span class="zoom-vp" data-zoom-to="#corner-br"></span> <span class="zoom-vp" data-zoom-to="#corner-tl"></span> <span class="zoom-vp zoom-reset"></span></p>
+</section>
+<section id="tuning-the-animation" class="slide level2 smaller">
+<h2>Tuning the animation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">zoom-vp</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rho</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.42</span><span class="co">       # zoom/pan trade-off: higher pulls further out before panning</span></span>
+<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">speed</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.7</span><span class="co">      # screen widths of optical flow per second</span></span>
+<span id="cb7-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span><span class="co">   # seconds; a fixed duration, overriding speed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With <code>speed</code>, distant targets take proportionally longer than nearby ones, which is what keeps the motion feeling even. Set <code>duration</code> instead if you want every step to take the same time.</p>
+<p>Any step can override the deck:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a>[]{.zoom-vp zoom-rect="0, 0, 400, 220" zoom-duration="2"}</span>
+<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a>[]{.zoom-vp zoom-rect="880, 500, 400, 220" zoom-rho="3"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first step below crawls in over two seconds; the second crosses the slide with a high <code>rho</code>, so the camera swings far out before coming back down.</p>
+<p><span class="zoom-vp" data-zoom-rect="0, 0, 400, 220" data-zoom-duration="2"></span> <span class="zoom-vp" data-zoom-rect="880, 500, 400, 220" data-zoom-rho="3"></span> <span class="zoom-vp zoom-reset"></span></p>
 </section>
 <section id="everything-together" class="slide level2">
 <h2>Everything together</h2>
