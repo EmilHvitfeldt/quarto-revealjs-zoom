@@ -85,13 +85,40 @@ Some text with [a key phrase]{.zoom-vp} in the middle.
 []{.zoom-vp .zoom-reset}
 ```
 
+## Tuning the animation
+
+```yaml
+zoom-vp:
+  rho: 1.42       # zoom/pan trade-off: higher pulls further out before panning
+  speed: 1.7      # screen widths of optical flow per second
+  duration: 0.8   # seconds; a fixed duration, overriding speed
+```
+
+Any individual step can override the deck with `zoom-rho`, `zoom-speed`, or `zoom-duration`:
+
+```markdown
+[]{.zoom-vp zoom-to="#pt1" zoom-duration="2"}
+```
+
+With `speed`, a step's length is proportional to how far the camera actually travels, so distant targets take longer than nearby ones. That is what keeps the motion feeling even across a slide. Set `duration` instead if you would rather every step took the same time.
+
+## How the camera moves
+
+The camera follows the optimal path derived in van Wijk & Nuij, [*Smooth and efficient zooming and panning*](https://www.win.tue.nl/~vanwijk/zoompan.pdf) (IEEE InfoVis 2003), the same model behind d3-zoom's `interpolateZoom`.
+
+The naive approach, interpolating the CSS transform, moves scale linearly and pans in a straight line on screen. Between two far-apart targets at high zoom that drags a narrow strip of the slide past the viewer, and the apparent speed lurches. Instead, each view is reduced to a center and a visible width, and the camera follows the geodesic between two such views under a metric derived from perceived optical flow. The result arcs out, across, and back in, at a perceived velocity that stays constant for the whole move.
+
+`rho` is the one aesthetic knob in that model. Theory gives `6^(1/4) ≈ 1.565`; the paper's own user study preferred 1.42, which is the default here. `speed` defaults to 1.7 rather than the paper's 0.9, which was measured for interactive map browsing: 1.7 keeps a typical slide zoom close to the 0.8s this extension used before.
+
 ## Behavior
 
 - **Stepping forward** zooms to each zoom step's target in document order.
 - **Stepping backward** returns the viewpoint to the previous zoom step, or to the full slide if none remain. The visible zoom step with the highest fragment index always wins.
-- **Jumping into a slide** mid-deck (URL hash, overview, `Reveal.slide()`) syncs the viewpoint to the current fragment state.
+- **Jumping into a slide** mid-deck (URL hash, overview, `Reveal.slide()`) syncs the viewpoint to the current fragment state, instantly rather than animating.
 - **Leaving the slide** resets its transform, so other slides are unaffected.
-- The camera move is a 0.8s ease-in-out transition, and targets get 40px of breathing room. Both are constants (`DURATION`, `PADDING`) at the top of the script.
+- **Interrupting a move**, by stepping again before it finishes, redirects the camera from wherever it is with no visible seam.
+- **`prefers-reduced-motion: reduce`** skips the animation and jumps straight to each target.
+- Zoom targets get 40px of breathing room, the `PADDING` constant at the top of the script.
 
 ## Caveats
 

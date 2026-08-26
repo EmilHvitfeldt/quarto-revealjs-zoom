@@ -17,6 +17,23 @@ $body-color: theme-color("black");
 
 /*-- scss:rules --*/
 
+// two small targets pushed to opposite corners, to show the camera arcing
+// rather than dragging when it moves between them
+.corners {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+
+  p:first-child {
+    align-self: flex-start;
+  }
+
+  p:last-child {
+    align-self: flex-end;
+  }
+}
+
 @each $name, $color in $colors {
   .text-#{$name} {
     color: $color;
