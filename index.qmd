@@ -6,12 +6,92 @@ format:
     height: 720
 filters:
   - zoom-vp
-pagetitle: Title of Talk
-echo: false
+pagetitle: "Zoom Viewpoint - Quarto RevealJS extension"
+echo: true
 code-line-numbers: false
 ---
 
-## Zoom with viewpoint {#zoom-demo}
+## Zoom with viewpoint
+
+This extension adds fragments that move the *viewpoint* instead of the content.
+
+Elements stay exactly where they are on the slide; the camera zooms and pans between them as you step through fragments.
+
+Press <kbd>→</kbd> to walk through the examples. Source for each slide is shown on the slide itself.
+
+Install with:
+
+``` bash
+quarto add emilhvitfeldt/quarto-revealjs-zoom
+```
+
+## Zoom to a visible element
+
+Add `.zoom-vp` to any element. It stays visible the whole time; when its turn comes in the fragment order, the camera zooms to it.
+
+``` markdown
+The [most important words]{.zoom-vp .bg-highlight} of this sentence.
+```
+
+The [most important words]{.zoom-vp .bg-highlight} of this sentence.
+
+[]{.zoom-vp .zoom-reset}
+
+## Reveal and zoom in one step
+
+Combine with `.fragment`: the element starts hidden, then appears and receives the zoom at the same time.
+
+``` markdown
+- first bullet
+- [appears and zooms at the same time]{.fragment .zoom-vp}
+- last bullet
+```
+
+- first bullet
+- [appears and zooms at the same time]{.fragment .zoom-vp}
+- last bullet
+
+[]{.zoom-vp .zoom-reset}
+
+## Zoom to another element
+
+Use an empty span with `zoom-to` and any CSS selector for out-of-order camera moves, or to revisit a target.
+
+``` markdown
+Remember [this detail]{#detail .bg-highlight} for later.
+
+[]{.zoom-vp zoom-to="#detail"}
+```
+
+Remember [this detail]{#detail .bg-highlight} for later.
+
+[]{.zoom-vp zoom-to="#detail"}
+[]{.zoom-vp .zoom-reset}
+
+## Zoom to coordinates
+
+When no element is convenient to target (part of an image, a plot region), give an explicit rectangle in slide coordinates: `x, y, width, height` in this presentation's 1280×720 space.
+
+``` markdown
+[]{.zoom-vp zoom-rect="640, 0, 640, 360"}
+```
+
+This step zooms to the top-right quadrant of the slide.
+
+[]{.zoom-vp zoom-rect="640, 0, 640, 360"}
+[]{.zoom-vp .zoom-reset}
+
+## Zoom back out
+
+Every previous slide already used it: an empty reset span returns to the exact original view.
+
+``` markdown
+[]{.zoom-vp .zoom-reset}
+```
+
+Stepping backward also re-zooms to the previous target, so the whole tour works in both directions.
+
+## Everything together
 
 Here is a paragraph with [a first point]{.zoom-vp .bg-highlight} we want to look at closely, and later a second point somewhere else on the slide.
 
@@ -21,22 +101,3 @@ Here is a paragraph with [a first point]{.zoom-vp .bg-highlight} we want to look
 
 []{.zoom-vp zoom-rect="640, 0, 640, 360"}
 []{.zoom-vp .zoom-reset}
-
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
-
-## Bullets
-
-When you click the **Render** button a document will be generated that includes:
-
--   Content authored with markdown
--   Output from executable code
-
-## Code
-
-When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
-
-```{r}
-1 + 1
-```
