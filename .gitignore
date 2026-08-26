@@ -1,0 +1,7 @@
+/.luarc.json
+/.quarto/
+/_site/
+index.html
+index_files/
+
+**/*.quarto_ipynb

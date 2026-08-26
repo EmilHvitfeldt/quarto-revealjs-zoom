@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mcanouil/quarto-wizard/main/resources/schema.json
+classes:
+  - name: zoom-vp
+    description: >-
+      Marks a zoom step: instead of moving elements on screen, the viewpoint
+      (camera) zooms to the element when its turn comes in the slide's fragment
+      order. On its own the element is always visible and the step is a pure
+      camera move; combined with `.fragment` the element reveals and receives
+      the zoom in one step. Use an empty span with a `zoom-to="selector"`
+      attribute to zoom to another element, or `zoom-rect="x, y, w, h"` (slide
+      coordinates) to zoom to an explicit region.
+  - name: zoom-reset
+    description: >-
+      Combined with `.zoom-vp` on an empty span, this zoom step returns the
+      viewpoint to the exact original full-slide view.

@@ -1,0 +1,42 @@
+---
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    width: 1280
+    height: 720
+filters:
+  - zoom-vp
+pagetitle: Title of Talk
+echo: false
+code-line-numbers: false
+---
+
+## Zoom with viewpoint {#zoom-demo}
+
+Here is a paragraph with [a first point]{.zoom-vp .bg-highlight} we want to look at closely, and later a second point somewhere else on the slide.
+
+- normal bullet
+- [appears and zooms at the same time]{.fragment .zoom-vp}
+- another bullet with [the second point]{.zoom-vp .bg-highlight}
+
+[]{.zoom-vp zoom-rect="640, 0, 640, 360"}
+[]{.zoom-vp .zoom-reset}
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
+
+## Bullets
+
+When you click the **Render** button a document will be generated that includes:
+
+-   Content authored with markdown
+-   Output from executable code
+
+## Code
+
+When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
